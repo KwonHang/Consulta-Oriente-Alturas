@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Gerencial Alturas</title>
+    <style>
+        :root { --primary: #1a73e8; --bg: #f8f9fa; }
+        body { font-family: -apple-system, sans-serif; background: var(--bg); margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .app-container { background: white; width: 100%; max-width: 400px; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h2 { color: var(--primary); text-align: center; margin-bottom: 25px; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #444; }
+        input { width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 12px; font-size: 18px; box-sizing: border-box; outline: none; transition: border-color 0.3s; }
+        input:focus { border-color: var(--primary); }
+        button { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.1s; }
+        button:active { transform: scale(0.98); }
+        #resultado { margin-top: 25px; display: none; animation: fadeIn 0.4s; }
+        .info-card { background: #f1f8ff; border-left: 5px solid var(--primary); padding: 15px; border-radius: 8px; }
+        .data-item { margin-bottom: 10px; border-bottom: 1px solid #e0e0e0; padding-bottom: 5px; }
+        .data-item:last-child { border-bottom: none; }
+        .label { font-size: 12px; color: #666; text-transform: uppercase; font-weight: bold; }
+        .value { font-size: 16px; color: #222; display: block; margin-top: 2px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h2>Consulta de Personal</h2>
+        <div class="input-group">
+            <label>Número de Cédula</label>
+            <input type="number" id="cedulaInput" placeholder="Ej: 79999506" pattern="[0-9]*" inputmode="numeric">
+        </div>
+        <button onclick="buscarDatos()">BUSCAR AHORA</button>
+
+        <div id="resultado">
+            <div class="info-card">
+                <div class="data-item"><span class="label">Nombre Completo</span><span id="resNombre" class="value"></span></div>
+                <div class="data-item"><span class="label">Empresa</span><span id="resEmpresa" class="value"></span></div>
+                <div class="data-item"><span class="label">Curso Alturas</span><span id="resCurso" class="value"></span></div>
+                <div class="data-item"><span class="label">Examen Médico</span><span id="resExamen" class="value"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        function buscarDatos() {
+            const input = document.getElementById('cedulaInput').value.trim();
+            const resDiv = document.getElementById('resultado');
+            
+            if (!input) { alert("Por favor ingresa una cédula"); return; }
+
+            // Buscamos en el array que viene de data.js
+            const registro = trabajadores.find(t => String(t.cedula) === input);
+
+            if (registro) {
+                document.getElementById('resNombre').innerText = registro.nombre;
+                document.getElementById('resEmpresa').innerText = registro.empresa;
+                document.getElementById('resCurso').innerText = registro.curso;
+                document.getElementById('resExamen').innerText = registro.examen;
+                resDiv.style.display = 'block';
+            } else {
+                resDiv.style.display = 'none';
+                alert("Cédula no encontrada en la base de datos");
+            }
+        }
+    </script>
+</body>
+</html>
